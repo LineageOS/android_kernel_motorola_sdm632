@@ -2974,7 +2974,7 @@ v_VOID_t vos_fwDumpReq(tANI_U32 cmd, tANI_U32 arg1, tANI_U32 arg2,
 
 v_U64_t vos_get_monotonic_boottime(void)
 {
-    struct timespec ts;
+    struct timespec64 ts;
     wcnss_get_monotonic_boottime(&ts);
     return (((v_U64_t)ts.tv_sec * 1000000) + (ts.tv_nsec / 1000));
 }

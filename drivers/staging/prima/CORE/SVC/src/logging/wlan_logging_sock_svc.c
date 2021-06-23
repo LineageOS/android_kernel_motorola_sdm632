@@ -661,16 +661,16 @@ int wlan_log_to_user(VOS_TRACE_LEVEL log_level, char *to_be_sent, int length)
 	} else {
 
 	/* Format the Log time [hr:min:sec.microsec] */
-	do_gettimeofday(&tv);
+	ktime_get_real_ts64(&tv);
 
 	/* Convert rtc to local time */
-	local_time = (u32)(tv.tv_sec - (sys_tz.tz_minuteswest * 60));
-	rtc_time_to_tm(local_time, &tm);
+	local_time = (u64)(tv.tv_sec - (sys_tz.tz_minuteswest * 60));
+	rtc_time64_to_tm(local_time, &tm);
         /* Firmware Time Stamp */
         qtimer_ticks =  __vos_get_log_timestamp();
 
         tlen = snprintf(tbuf, sizeof(tbuf), "[%02d:%02d:%02d.%06lu] [%016llX]"
-                        " [%.5s] ", tm.tm_hour, tm.tm_min, tm.tm_sec, tv.tv_usec,
+                        " [%.5s] ", tm.tm_hour, tm.tm_min, tm.tm_sec, tv.tv_nsec / 1000,
                         qtimer_ticks, current->comm);
 	/* 1+1 indicate '\n'+'\0' */
 	total_log_len = length + tlen + 1 + 1;
