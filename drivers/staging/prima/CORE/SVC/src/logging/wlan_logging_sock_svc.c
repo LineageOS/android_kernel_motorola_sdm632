@@ -643,7 +643,7 @@ int wlan_log_to_user(VOS_TRACE_LEVEL log_level, char *to_be_sent, int length)
 	bool wake_up_thread = false;
 	unsigned long flags;
 
-	struct timeval tv;
+	struct timespec64 tv;
 	struct rtc_time tm;
 	unsigned long local_time;
         u64 qtimer_ticks;
